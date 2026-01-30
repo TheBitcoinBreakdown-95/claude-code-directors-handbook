@@ -407,3 +407,25 @@
 .mb-md { margin-bottom: var(--spacing-md); }
 .mb-lg { margin-bottom: var(--spacing-lg); }
 .mb-xl { margin-bottom: var(--spacing-xl); }
+
+/* CATEGORY FILTERS */
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.category-filters .btn {
+    flex-shrink: 0;
+}
+
+/* PROMPT LIBRARY */
+.prompt-category {
+    margin-bottom: var(--spacing-xl);
+}
+
+.prompt-category h4 {
+    color: var(--color-gold);
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--spacing-md);
+}

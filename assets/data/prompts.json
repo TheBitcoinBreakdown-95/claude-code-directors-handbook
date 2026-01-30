@@ -1,0 +1,146 @@
+{
+  "categories": [
+    {
+      "id": "starting-projects",
+      "name": "Starting Projects",
+      "icon": "🚀",
+      "prompts": [
+        {
+          "title": "Project Kickoff",
+          "scenario": "Beginning a new project from scratch",
+          "prompt": "I want to start a new [project type] project. Before we begin coding, let's answer the 8 kickoff questions:\n\n1. What is this project? [one sentence]\n2. Who is it for? [target audience]\n3. What's the core functionality? [3-5 features]\n4. What should it look like? [visual style]\n5. What technology should we use? [tech stack]\n6. What are the constraints? [limitations]\n7. What does success look like? [completion criteria]\n8. What do I NOT want? [things to avoid]\n\nOnce we've answered these, help me set up the project structure."
+        },
+        {
+          "title": "Create Project Structure",
+          "scenario": "Setting up folders and initial files",
+          "prompt": "Let's set up a new [project type] project called [project name].\n\nUse the [website/web app/automation] folder structure template.\n\nCreate:\n- README.md with project overview\n- CLAUDE.md with context for future sessions\n- Initial files ([index.html, style.css, script.js] or [main.py, config.json])\n\nThen initialize git and make the first commit with message 'Initialize project structure'."
+        },
+        {
+          "title": "Create Documentation",
+          "scenario": "Writing initial project documentation",
+          "prompt": "Create a comprehensive CLAUDE.md file for this project that includes:\n\n- What This Is: [project description]\n- Technical Context: [technologies, key files, folder structure]\n- Preferences: [visual style, communication style, constraints]\n- Current Status: [what's done, what's next]\n- Notes for Claude: [any patterns or important context]\n\nMake it detailed enough that you can understand the full project context when starting a new session."
+        }
+      ]
+    },
+    {
+      "id": "adding-features",
+      "name": "Adding Features",
+      "icon": "✨",
+      "prompts": [
+        {
+          "title": "Feature Request (WHAT-WHY-CONSTRAINTS)",
+          "scenario": "Adding new functionality to existing project",
+          "prompt": "I want to add a new feature to this project.\n\n**WHAT:** [Describe the feature - what it does, how it looks, user-facing behavior]\n\n**WHY:** [Explain the purpose - what problem it solves, how users will benefit]\n\n**CONSTRAINTS:** [List limitations - what to avoid, style requirements, technical boundaries]\n\nBefore implementing, please:\n1. Show me 2-3 approaches for implementing this\n2. Identify which files will be affected\n3. Recommend the simplest viable approach\n4. Wait for my approval before coding"
+        },
+        {
+          "title": "Enhancement to Existing Feature",
+          "scenario": "Improving something that already exists",
+          "prompt": "I want to enhance the [existing feature name] feature.\n\nCurrently it: [describe current behavior]\n\nI want it to: [describe desired new behavior]\n\nSuccess looks like: [specific criteria for completion]\n\nPlease suggest the approach before implementing."
+        },
+        {
+          "title": "Add Interactive Element",
+          "scenario": "Adding buttons, forms, or user interactions",
+          "prompt": "Add a [button/form/dropdown/etc.] that:\n- [Action 1: what happens when user interacts]\n- [Action 2: visual feedback]\n- [Action 3: data handling if applicable]\n\nStyle: Match the existing [color scheme/design pattern]\n\nDON'T: [things to avoid - libraries, complexity, etc.]"
+        }
+      ]
+    },
+    {
+      "id": "fixing-bugs",
+      "name": "Fixing Bugs",
+      "icon": "🐛",
+      "prompts": [
+        {
+          "title": "Bug Report",
+          "scenario": "Reporting an error or unexpected behavior",
+          "prompt": "I'm seeing this error:\n[paste exact error message]\n\nIt happens when I: [describe the action that triggers it]\n\nI expected: [describe expected behavior]\n\nBut instead: [describe actual behavior]\n\nThe console shows:\n[paste console output]\n\nThe error appears to be in: [file name if known]\n\nCan you explain what's causing this and how to fix it?"
+        },
+        {
+          "title": "Visual Bug Report",
+          "scenario": "Something looks wrong but no error message",
+          "prompt": "Something's not working correctly with [feature/element name].\n\nWhat I see: [describe visual issue]\n\nWhat I expected: [describe how it should look/work]\n\nSteps to reproduce:\n1. [Step 1]\n2. [Step 2]\n3. [Result]\n\nI checked the console and [there are no errors / the console shows: ...]"
+        },
+        {
+          "title": "Feature Not Working",
+          "scenario": "Functionality exists but doesn't work as intended",
+          "prompt": "The [feature name] isn't working.\n\nWhen I [action], I expect [result] but instead [actual result].\n\nHere's the relevant code:\n[paste or point to the file/section]\n\nCan you identify the issue and suggest a fix?"
+        }
+      ]
+    },
+    {
+      "id": "refactoring",
+      "name": "Refactoring",
+      "icon": "🔄",
+      "prompts": [
+        {
+          "title": "Clean Up Code",
+          "scenario": "Code works but is messy or repetitive",
+          "prompt": "This [file/section] works but it's getting hard to manage.\n\nSpecific issues:\n- [Issue 1: e.g., repeated code]\n- [Issue 2: e.g., file too long]\n- [Issue 3: e.g., unclear organization]\n\nGoal: [what you want - cleaner, more organized, easier to update, etc.]\n\nPlease suggest 2-3 refactoring approaches. Show me the structure before implementing."
+        },
+        {
+          "title": "Consolidate Repeated Code",
+          "scenario": "Same pattern appears multiple times",
+          "prompt": "I have [number] places where I'm doing the same thing:\n[describe the repeated pattern]\n\nExamples:\n- [Location 1]\n- [Location 2]\n- [Location 3]\n\nCan we consolidate this into a reusable [function/component/pattern]? Show me the approach first."
+        },
+        {
+          "title": "Reorganize File Structure",
+          "scenario": "Files or folders are getting unwieldy",
+          "prompt": "The project structure is getting messy. I want to reorganize it.\n\nCurrent structure:\n[describe current folders/files]\n\nProblems:\n- [Issue 1]\n- [Issue 2]\n\nGoal: [what organization would help]\n\nSuggest a new structure and create a migration plan before moving files."
+        }
+      ]
+    },
+    {
+      "id": "git-operations",
+      "name": "Git & Version Control",
+      "icon": "💾",
+      "prompts": [
+        {
+          "title": "Commit Changes",
+          "scenario": "Saving completed work",
+          "prompt": "Commit the current changes with message:\n'[Action] [what changed]'\n\nExamples:\n- 'Add contact form to homepage'\n- 'Fix navigation button click error'\n- 'Update color scheme to black/gold'\n- 'Refactor date formatting into utils'"
+        },
+        {
+          "title": "Create Experimental Branch",
+          "scenario": "Testing a feature without affecting main code",
+          "prompt": "Create a new branch called '[feature-name]-experiment' so we can try [what you want to test] without affecting the main codebase.\n\nI want to experiment with: [describe the experiment]\n\nIf it works, we'll merge it back to main. If not, we'll discard it."
+        },
+        {
+          "title": "Merge Branch",
+          "scenario": "Integrating experimental work back to main",
+          "prompt": "The [branch-name] branch is working well. Merge it back into main and delete the branch.\n\nBefore merging, show me:\n1. What changed on this branch\n2. Any potential conflicts"
+        },
+        {
+          "title": "Undo Changes",
+          "scenario": "Reverting unwanted modifications",
+          "prompt": "I want to undo [what you want to undo].\n\nOption 1: Discard uncommitted changes to [file name]\nOption 2: Restore to the last commit\nOption 3: Go back to a specific commit: [commit message or ID]\n\nWhich option matches what I need? Then help me do it safely."
+        },
+        {
+          "title": "View History",
+          "scenario": "Understanding what changed and when",
+          "prompt": "Show me:\n1. The last [5/10] commits with messages and dates\n2. What files changed in each commit\n\nI'm trying to: [find when a feature was added / understand recent changes / locate when a bug appeared]"
+        }
+      ]
+    },
+    {
+      "id": "understanding-code",
+      "name": "Understanding Code",
+      "icon": "📖",
+      "prompts": [
+        {
+          "title": "Explain This Code",
+          "scenario": "Understanding how something works",
+          "prompt": "Can you explain what this code does in plain language?\n\n[paste code or point to file/section]\n\nSpecifically, I want to understand:\n- [Question 1: e.g., what does this function do?]\n- [Question 2: e.g., why is this structured this way?]\n- [Question 3: e.g., what happens when...?]"
+        },
+        {
+          "title": "Understand Error Message",
+          "scenario": "Decoding technical errors",
+          "prompt": "I got this error message:\n[paste error]\n\nCan you explain:\n1. What this error means in simple terms\n2. What's causing it\n3. How to fix it\n\nI'm a non-programmer, so please explain without too much technical jargon."
+        },
+        {
+          "title": "How Does This Work?",
+          "scenario": "Understanding a feature's implementation",
+          "prompt": "I want to understand how the [feature name] works.\n\nI know it does: [user-facing behavior]\n\nBut I don't understand:\n- [Question 1]\n- [Question 2]\n\nCan you explain the flow from [start point] to [end point]?"
+        }
+      ]
+    }
+  ]
+}

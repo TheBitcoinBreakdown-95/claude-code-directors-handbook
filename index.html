@@ -760,22 +760,34 @@ fuzzy matching."</code></pre>
                 </div>
             </div>
 
-            <!-- Prompt Library Teaser -->
+            <!-- Interactive Prompt Library -->
             <div class="card mt-lg">
                 <div class="card-header">
-                    <h3>Prompt Library (Coming in Phase 4)</h3>
+                    <h3>Prompt Library</h3>
                 </div>
                 <div class="card-body">
-                    <p>An interactive, searchable library of proven prompts organized by scenario:</p>
-                    <ul>
-                        <li><strong>Starting Projects:</strong> Project kickoff, structure setup, documentation</li>
-                        <li><strong>Adding Features:</strong> New functionality, enhancement templates</li>
-                        <li><strong>Fixing Bugs:</strong> Error reporting, troubleshooting questions</li>
-                        <li><strong>Refactoring:</strong> Code cleanup, reorganization requests</li>
-                        <li><strong>Git Operations:</strong> Commits, branches, version control</li>
-                    </ul>
-                    <div class="alert alert-info mt-md">
-                        <strong>Note:</strong> The interactive prompt library with search and copy buttons will be added in Phase 4
+                    <p>Proven prompts from real projects, organized by scenario. Click any prompt to expand, then copy to use.</p>
+
+                    <!-- Search Bar -->
+                    <div class="search-container mt-md">
+                        <input
+                            type="text"
+                            id="prompt-search"
+                            class="search-input"
+                            placeholder="Search prompts by keyword..."
+                        >
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mt-md">
+                        <div id="category-filters" class="category-filters">
+                            <button class="btn btn-outline active" data-category="all">All</button>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Categories (loaded dynamically) -->
+                    <div id="prompt-library-content" class="mt-lg">
+                        <p class="text-center">Loading prompts...</p>
                     </div>
                 </div>
             </div>
@@ -1409,5 +1421,6 @@ adding a dark mode toggle."</code></pre>
     <script src="assets/js/shared-nav.js"></script>
     <script src="assets/js/search.js"></script>
     <script src="assets/js/copy-buttons.js"></script>
+    <script src="assets/js/prompt-library.js"></script>
 </body>
 </html>
