@@ -81,14 +81,156 @@
                 <p>Mental models and best practices for effective technical direction</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 2:</strong></p>
-                <ul>
-                    <li>Core Mental Model (Director vs Programmer, WHAT not HOW)</li>
-                    <li>Best Practices for Talking to Claude</li>
-                    <li>Key Things to Remember as a Director</li>
-                    <li>Signs You're Directing Well vs Micromanaging</li>
-                </ul>
+            <!-- Core Mental Model -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Core Mental Model: You're the Director, Not the Programmer</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Director vs Programmer</h4>
+                    <p><strong>Programmers</strong> write code, debug syntax, and implement solutions.</p>
+                    <p><strong>Directors</strong> define outcomes, evaluate quality, and guide implementation.</p>
+
+                    <h4 class="mt-lg">The WHAT, Not HOW Principle</h4>
+                    <p>Your job is to specify <strong>WHAT</strong> you want to achieve, not <strong>HOW</strong> to code it.</p>
+                    <ul>
+                        <li><strong>Good:</strong> "I want a button that saves the form data and shows a confirmation message"</li>
+                        <li><strong>Micromanaging:</strong> "Create a variable called saveButton, add an event listener..."</li>
+                    </ul>
+
+                    <h4 class="mt-lg">"Good Enough" Principle</h4>
+                    <p>You don't need to understand every line of code. You need to verify it works and meets your goals.</p>
+
+                    <h4 class="mt-lg">Claude's Role: The Crew</h4>
+                    <p>Claude is your technical crew. You set the vision, Claude figures out implementation. Trust Claude to make technical decisions within your constraints.</p>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Best Practices for Talking to Claude</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>✅ Start Sessions with Context</h4>
+                            <ul>
+                                <li>Show existing work</li>
+                                <li>Explain your goals</li>
+                                <li>Reference CLAUDE.md if it exists</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Be Specific About Outcomes</h4>
+                            <ul>
+                                <li>Define what success looks like</li>
+                                <li>Provide examples of what you want</li>
+                                <li>Specify what you DON'T want</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Ask Questions</h4>
+                            <ul>
+                                <li>If Claude's output isn't clear, ask for explanation</li>
+                                <li>Request options before committing to an approach</li>
+                                <li>Don't pretend to understand—clarity matters</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Iterate Through Revisions</h4>
+                            <ul>
+                                <li>Start with core functionality</li>
+                                <li>Refine through rounds of feedback</li>
+                                <li>Don't expect perfection in one shot</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Review Before Approving</h4>
+                            <ul>
+                                <li>Test the changes yourself</li>
+                                <li>Verify it matches your vision</li>
+                                <li>Quality control is YOUR job</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Think in Outcomes, Not Code</h4>
+                            <ul>
+                                <li>"I want users to see X"</li>
+                                <li>"This should happen when Y"</li>
+                                <li>Not: "Add this variable here..."</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Things to Remember -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Key Things to Remember as a Director</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-md">
+                        <strong>Permission Prompts:</strong> Read them carefully and understand the implications. They're your safety check—don't approve blindly.
+                    </div>
+
+                    <div class="alert alert-warning mb-md">
+                        <strong>Claude Can't See Your Screen:</strong> Describe what you see. Copy error messages exactly. Explain the visual result you're seeing.
+                    </div>
+
+                    <ul>
+                        <li><strong>Claude works best with clear constraints:</strong> What to include AND what to avoid</li>
+                        <li><strong>Quality control is YOUR job:</strong> Claude executes, you evaluate</li>
+                        <li><strong>When stuck, simplify:</strong> Break tasks into smaller pieces</li>
+                        <li><strong>Documentation helps future-you and future-Claude:</strong> CLAUDE.md, README, WORKFLOW.md</li>
+                        <li><strong>You're learning to direct, not to code:</strong> Success = achieving your goals, not writing code yourself</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Signs of Good Direction -->
+            <div class="grid grid-2 mt-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-emerald">✅ Signs You're Directing Well</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Giving outcomes, not step-by-step instructions</li>
+                            <li>Asking Claude to explain approaches before implementing</li>
+                            <li>Providing context at the start of sessions</li>
+                            <li>Comfortable with iteration</li>
+                            <li>Reviewing before approving</li>
+                            <li>Focusing on "What I want" not "How to code it"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-gold">⚠️ Signs You're Micromanaging</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Specifying exact variable names, line numbers</li>
+                            <li>Writing pseudo-code for Claude to translate</li>
+                            <li>Afraid to let Claude make implementation decisions</li>
+                            <li>Re-explaining everything each session (not using CLAUDE.md)</li>
+                            <li>Trying to understand every line of code</li>
+                            <li>Giving instructions in programmer language</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready for Next Steps?</h4>
+                <div class="mt-md">
+                    <a href="#foundations" class="btn btn-primary">Learn Project Foundations →</a>
+                    <a href="#communication" class="btn btn-secondary">Master Communication Toolkit →</a>
+                </div>
             </div>
         </section>
 
@@ -99,13 +241,271 @@
                 <p>Folder structures, file navigation, and documentation standards</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 2:</strong></p>
-                <ul>
-                    <li>Folder Structures (website, web app, automation templates)</li>
-                    <li>File Navigation (paths, extensions, common patterns)</li>
-                    <li>Documentation Standards (README, CLAUDE.md, CHANGELOG)</li>
-                </ul>
+            <!-- Folder Structures -->
+            <h3>Folder Structures</h3>
+            <p>Understanding common project structures helps you navigate and direct Claude effectively.</p>
+
+            <div class="grid grid-2 mt-md">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Simple Website</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>my-website/
+├── index.html
+├── about.html
+├── contact.html
+├── style.css
+├── script.js
+└── assets/
+    ├── images/
+    ├── fonts/
+    └── icons/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Personal sites, landing pages, portfolios</p>
+                        <p><strong>Example:</strong> Your personal homepage</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Web Application</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>my-app/
+├── README.md
+├── CLAUDE.md
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── global.css
+│   │   └── components.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── utils.js
+│   └── data/
+│       └── content.json
+└── docs/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Interactive apps, dashboards, tools</p>
+                        <p><strong>Example:</strong> This Director's Handbook</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Automation Script</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>photo-renamer/
+├── README.md
+├── CLAUDE.md
+├── rename_photos.py
+├── config.json
+└── requirements.txt</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Task automation, data processing</p>
+                        <p><strong>Example:</strong> Your photo renamer script</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Multi-Page Project</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>project/
+├── README.md
+├── CLAUDE.md
+├── CHANGELOG.md
+├── index.html
+├── pages/
+│   ├── page1.html
+│   └── page2.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+└── docs/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Complex sites, documentation hubs</p>
+                        <p><strong>Example:</strong> This handbook (multi-page version)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Navigation -->
+            <h3 class="mt-xl">File Navigation Basics</h3>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Common File Extensions</h4>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div>
+                            <p><strong>.html</strong> - Web pages</p>
+                            <p><strong>.css</strong> - Styling</p>
+                            <p><strong>.js</strong> - Interactivity</p>
+                        </div>
+                        <div>
+                            <p><strong>.json</strong> - Data files</p>
+                            <p><strong>.md</strong> - Documentation</p>
+                            <p><strong>.txt</strong> - Plain text</p>
+                        </div>
+                        <div>
+                            <p><strong>.py</strong> - Python scripts</p>
+                            <p><strong>.jpg/.png</strong> - Images</p>
+                            <p><strong>.pdf</strong> - Documents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Giving Location-Specific Instructions</h4>
+                </div>
+                <div class="card-body">
+                    <h5>✅ Good Examples:</h5>
+                    <ul>
+                        <li>"Update the navigation in index.html"</li>
+                        <li>"Add this style to assets/css/global.css"</li>
+                        <li>"Create a new file called contact.html in the pages folder"</li>
+                        <li>"The error is coming from script.js, line 42"</li>
+                    </ul>
+
+                    <h5 class="mt-md">⚠️ Vague Examples:</h5>
+                    <ul>
+                        <li>"Update the navigation" (which file?)</li>
+                        <li>"Add this style" (where?)</li>
+                        <li>"Create a new file" (what name? what location?)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Documentation Standards -->
+            <h3 class="mt-xl">Documentation Standards</h3>
+            <p>Every project should have documentation that helps Claude (and future you) understand context immediately.</p>
+
+            <div class="grid grid-2 mt-md">
+                <div class="card card-highlight">
+                    <div class="card-header">
+                        <h4>README.md - The Public Face</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Purpose:</strong> Explain the project to others (or future you)</p>
+
+                        <h5 class="mt-md">Essential Sections:</h5>
+                        <ul>
+                            <li><strong>Title:</strong> Project name</li>
+                            <li><strong>What This Is:</strong> One-sentence description</li>
+                            <li><strong>How to Use:</strong> Clear usage instructions</li>
+                            <li><strong>What's Inside:</strong> Key features or sections</li>
+                            <li><strong>Credits:</strong> Who built it, when</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-md">
+                            <strong>Example:</strong> See this handbook's README.md
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-header">
+                        <h4>CLAUDE.md - The Context File</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Purpose:</strong> Help Claude understand your project instantly</p>
+
+                        <h5 class="mt-md">Essential Sections:</h5>
+                        <ul>
+                            <li><strong>What This Is:</strong> Project purpose and context</li>
+                            <li><strong>Technical Context:</strong> Technologies, folder structure, key files</li>
+                            <li><strong>Preferences:</strong> Your communication style, design choices</li>
+                            <li><strong>Current Status:</strong> What's done, what's next</li>
+                            <li><strong>Notes for Claude:</strong> Anything that helps context</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-md">
+                            <strong>Example:</strong> See this handbook's CLAUDE.md
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>CHANGELOG.md - The Version History</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Purpose:</strong> Track what changed and when</p>
+
+                    <div class="code-block mt-md">
+                        <pre><code># Changelog
+
+## [1.0.0] - 2026-01-29
+
+### Added
+- Initial release
+- Feature X, Y, Z
+- Documentation complete
+
+### Changed
+- Updated navigation style
+
+### Fixed
+- Bug in mobile view</code></pre>
+                    </div>
+
+                    <p class="mt-md"><strong>When to use:</strong> Projects with multiple versions or significant updates</p>
+                </div>
+            </div>
+
+            <!-- README Linking Strategy -->
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Documentation Linking Pattern</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>The Goal:</strong> Claude should be able to navigate your entire project through documentation</p>
+
+                    <div class="alert alert-info mt-md">
+                        <h5>Pattern:</h5>
+                        <ol>
+                            <li><strong>Root CLAUDE.md</strong> points to main folders and key files</li>
+                            <li><strong>Each major folder</strong> has its own README.md explaining contents</li>
+                            <li><strong>WORKFLOW.md</strong> documents standard procedures</li>
+                            <li><strong>Result:</strong> Claude reads CLAUDE.md → Finds relevant folder README → Understands context</li>
+                        </ol>
+                    </div>
+
+                    <div class="code-block mt-md">
+                        <pre><code>project/
+├── CLAUDE.md (points to everything)
+├── README.md (public overview)
+├── WORKFLOW.md (procedures)
+├── folder-a/
+│   └── README.md (explains folder-a)
+└── folder-b/
+    └── README.md (explains folder-b)</code></pre>
+                    </div>
+
+                    <p class="mt-md"><strong>Real Example:</strong> Your learning journal uses this pattern</p>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready to Communicate Effectively?</h4>
+                <div class="mt-md">
+                    <a href="#communication" class="btn btn-primary">Learn Communication Toolkit →</a>
+                    <a href="#workflows" class="btn btn-secondary">See Project Kickoff Workflow →</a>
+                </div>
             </div>
         </section>
 
