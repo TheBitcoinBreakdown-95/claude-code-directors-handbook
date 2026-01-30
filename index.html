@@ -1343,15 +1343,235 @@ adding a dark mode toggle."</code></pre>
                 <p>Error reading, problem identification, and recovery strategies</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 5:</strong></p>
-                <ul>
-                    <li>Problem Type Identification (errors, wrong results, confusion)</li>
-                    <li>Error Reading Framework</li>
-                    <li>Common Error Patterns</li>
-                    <li>Troubleshooting Strategies</li>
-                    <li>Recovery Commands</li>
-                </ul>
+            <!-- Problem Type Identification -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Step 1: Identify the Problem Type</h3>
+                </div>
+                <div class="card-body">
+                    <p>Before troubleshooting, identify what kind of problem you're facing.</p>
+
+                    <div class="grid grid-3 mt-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 1: Errors</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> Red text in console, error messages, crashes</p>
+                                <p><strong>What to do:</strong> Read the error message, copy it exactly, share with Claude</p>
+                                <p><strong>Example:</strong> "Uncaught ReferenceError: functionName is not defined"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 2: Wrong Results</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> No errors, but behavior is incorrect</p>
+                                <p><strong>What to do:</strong> Describe expected vs actual behavior clearly</p>
+                                <p><strong>Example:</strong> "Button clicks but nothing happens"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 3: Confusion</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> Don't understand how something works or why</p>
+                                <p><strong>What to do:</strong> Ask Claude to explain in simple terms</p>
+                                <p><strong>Example:</strong> "I don't understand what this code does"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Reading Framework -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Reading Error Messages</h3>
+                </div>
+                <div class="card-body">
+                    <p>Error messages tell you exactly what's wrong. Learn to read them like clues.</p>
+
+                    <h4 class="mt-md">Anatomy of an Error Message</h4>
+                    <div class="code-block">
+                        <pre><code>Uncaught ReferenceError: submitForm is not defined
+    at HTMLButtonElement.&lt;anonymous&gt; (index.html:42)</code></pre>
+                    </div>
+
+                    <div class="grid grid-2 mt-md">
+                        <div>
+                            <h5>What Each Part Means:</h5>
+                            <ul>
+                                <li><strong>"Uncaught":</strong> The error wasn't handled</li>
+                                <li><strong>"ReferenceError":</strong> Type of error (can't find something)</li>
+                                <li><strong>"submitForm is not defined":</strong> The specific problem</li>
+                                <li><strong>"index.html:42":</strong> Where it happened (file and line)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5>What to Tell Claude:</h5>
+                            <div class="code-block">
+                                <pre><code>"I'm getting this error:
+[paste exact error]
+
+It appears in index.html
+at line 42.
+
+I expected [what should happen]
+but instead [what actually happens]"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Error Patterns -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Common Error Patterns</h3>
+                </div>
+                <div class="card-body">
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"X is not defined"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> JavaScript can't find a function or variable</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Typo in the name</li>
+                                        <li>Function defined in wrong place</li>
+                                        <li>Script loaded in wrong order</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "I'm getting '[name] is not defined' at line [X]. Here's the code where I'm calling it and where it's defined."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"Cannot read property of undefined/null"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> Trying to access something that doesn't exist</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Element not found in HTML</li>
+                                        <li>Wrong ID or class name</li>
+                                        <li>Script running before HTML loads</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting 'Cannot read property' error. I'm trying to access [element/data]. Here's my HTML and the JavaScript causing the error."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"Unexpected token" or "Syntax error"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> Code has invalid syntax (typo, missing bracket, etc.)</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Missing closing bracket, quote, or parenthesis</li>
+                                        <li>Extra or misplaced character</li>
+                                        <li>Wrong quote type</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting syntax error at line [X]. Here's the code around that line."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"404 Not Found"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> File or resource can't be found</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Wrong file path</li>
+                                        <li>File doesn't exist</li>
+                                        <li>Typo in filename</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting 404 error for [file name]. My folder structure is [describe structure]. The file is located at [path]."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Troubleshooting Strategies -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>When You're Stuck: Troubleshooting Strategies</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Strategy 1: Simplify</h4>
+                    <p>Break the problem into smaller pieces.</p>
+                    <ul>
+                        <li>Test one thing at a time</li>
+                        <li>Comment out code sections to isolate the issue</li>
+                        <li>Start with the smallest version that reproduces the problem</li>
+                    </ul>
+
+                    <h4 class="mt-lg">Strategy 2: Check the Basics</h4>
+                    <ul class="checklist">
+                        <li><input type="checkbox"><label>Did you save the file?</label></li>
+                        <li><input type="checkbox"><label>Did you refresh the browser?</label></li>
+                        <li><input type="checkbox"><label>Did you check the console for errors?</label></li>
+                        <li><input type="checkbox"><label>Are file paths correct?</label></li>
+                        <li><input type="checkbox"><label>Are there any typos?</label></li>
+                    </ul>
+
+                    <h4 class="mt-lg">Strategy 3: Show Claude Everything</h4>
+                    <p>When asking for help, provide complete context:</p>
+                    <div class="code-block">
+                        <pre><code>"Here's the problem: [describe issue]
+
+Error message: [paste exact error]
+
+Expected behavior: [what should happen]
+Actual behavior: [what's happening]
+
+Relevant code:
+- [file1.html]: [describe or paste relevant section]
+- [file2.js]: [describe or paste relevant section]
+
+What I've tried: [list what you've already attempted]"</code></pre>
+                    </div>
+
+                    <h4 class="mt-lg">Strategy 4: Work Backwards</h4>
+                    <p>If something stopped working:</p>
+                    <ol>
+                        <li>When did it last work?</li>
+                        <li>What changed since then?</li>
+                        <li>Can you undo those changes? (Use git to go back)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Need More Help?</h4>
+                <div class="mt-md">
+                    <a href="#communication" class="btn btn-primary">Review Communication Toolkit →</a>
+                    <a href="#workflows" class="btn btn-secondary">See Bug Fixing Workflow →</a>
+                </div>
             </div>
         </section>
 
@@ -1362,14 +1582,179 @@ adding a dark mode toggle."</code></pre>
                 <p>Recognition guides for websites, web apps, and automation scripts</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 5:</strong></p>
-                <ul>
-                    <li>Simple Websites (HTML/CSS/JS patterns)</li>
-                    <li>Web Applications (component-based, build process)</li>
-                    <li>Automation Scripts (Python, Node.js patterns)</li>
-                    <li>Real Examples from Learning Journey</li>
-                </ul>
+            <p>Different project types have different patterns. Recognize them to direct Claude more effectively.</p>
+
+            <!-- Simple Websites -->
+            <div class="card card-highlight mt-lg">
+                <div class="card-header">
+                    <h3>Simple Websites (HTML/CSS/JS)</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Primarily HTML files with linked CSS and JS</li>
+                        <li>No build process or compilation step</li>
+                        <li>Open .html files directly in browser</li>
+                        <li>Static content that doesn't change dynamically</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>my-website/
+├── index.html
+├── about.html
+├── style.css
+├── script.js
+└── assets/
+    └── images/</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>Personal Homepage:</strong> Single HTML file with black/gold/emerald styling</li>
+                        <li><strong>Sample Website (Module 2):</strong> Multi-page site with home, about, contact</li>
+                        <li><strong>Practice.html (Module 3):</strong> Permission practice file</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Keep it simple - no frameworks needed</li>
+                        <li>Test by opening HTML files in browser</li>
+                        <li>Changes are immediate (just refresh)</li>
+                        <li>Great for learning and personal projects</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Web Applications -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Web Applications</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Data-driven with JSON files or APIs</li>
+                        <li>Interactive features (search, filtering, state management)</li>
+                        <li>Organized into modules/components</li>
+                        <li>Multiple JavaScript files working together</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>my-app/
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── global.css
+│   │   └── components.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── search.js
+│   │   └── utils.js
+│   └── data/
+│       └── content.json
+└── README.md</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>This Handbook:</strong> Interactive prompt library, search, accordions, copy buttons</li>
+                        <li><strong>BTC Price Chart:</strong> Fetches data from API, renders interactive chart with time controls</li>
+                        <li><strong>Quote Randomizer:</strong> Loads quotes from JSON, displays random quote on button click</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Break features into separate JavaScript modules</li>
+                        <li>Use JSON files for data (easier to update than hardcoding)</li>
+                        <li>Test interactivity thoroughly (clicks, inputs, state changes)</li>
+                        <li>Plan the user flow before coding</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Automation Scripts -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Automation Scripts</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Command-line tools (no visual interface)</li>
+                        <li>Process files, data, or perform tasks automatically</li>
+                        <li>Usually Python (.py) or Node.js (.js)</li>
+                        <li>Run in terminal, not browser</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>automation-script/
+├── script.py           # Main script
+├── config.json         # Settings/options
+├── requirements.txt    # Dependencies
+└── README.md           # How to use</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>Photo Renamer (Module 7):</strong> Bulk renames files based on patterns</li>
+                        <li><strong>File Organizer (Module 7):</strong> Sorts files into folders by type</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Start with config.json for settings (don't hardcode values)</li>
+                        <li>Test with sample files first before running on real data</li>
+                        <li>Add error handling (what if file doesn't exist?)</li>
+                        <li>Document the command to run it in README</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Quick Reference: Choosing Project Type</h3>
+                </div>
+                <div class="card-body">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--color-gold);">
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">If you want to...</th>
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">Use...</th>
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--color-medium-gray);">
+                                <td style="padding: var(--spacing-sm);">Share information online</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Simple Website</strong></td>
+                                <td style="padding: var(--spacing-sm);">Portfolio, blog, documentation</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--color-medium-gray);">
+                                <td style="padding: var(--spacing-sm);">Build interactive tools</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Web Application</strong></td>
+                                <td style="padding: var(--spacing-sm);">Calculator, dashboard, game</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-sm);">Automate repetitive tasks</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Automation Script</strong></td>
+                                <td style="padding: var(--spacing-sm);">File renamer, data processor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready to Start a Project?</h4>
+                <div class="mt-md">
+                    <a href="#workflows" class="btn btn-primary">Use Project Kickoff Workflow →</a>
+                    <a href="#reference" class="btn btn-secondary">Browse Templates →</a>
+                </div>
             </div>
         </section>
 
@@ -1380,15 +1765,305 @@ adding a dark mode toggle."</code></pre>
                 <p>Links to module reflections, project examples, and reusable templates</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 5:</strong></p>
-                <ul>
-                    <li>Links to All 8 Module Reflections</li>
-                    <li>Key Projects Built (homepage, quote randomizer, BTC chart, etc.)</li>
-                    <li>Ready-to-Use Templates (README, CLAUDE.md, PROJECT-MAP, WORKFLOW)</li>
-                    <li>Module Integration Map (visual diagram)</li>
-                    <li>Quick Reference Cards (downloadable PDFs)</li>
-                </ul>
+            <!-- Module Reflections -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Module Reflections: Your Learning Journey</h3>
+                </div>
+                <div class="card-body">
+                    <p>These reflections document everything learned in each module. Review them to refresh concepts.</p>
+
+                    <div class="grid grid-2 mt-md">
+                        <div>
+                            <h4>Foundation (Modules 1-3)</h4>
+                            <ul>
+                                <li><a href="../notes/module-1-reflection.md">Module 1: Your New Mental Model</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">Director vs programmer, WHAT not HOW, first file creation</p>
+                                </li>
+                                <li><a href="../notes/module-2-reflection.md">Module 2: Speaking Computer</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">File paths, folder structures, website project</p>
+                                </li>
+                                <li><a href="../notes/module-3-reflection.md">Module 3: Your First Conversation</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">Permissions, iteration, recovery, personal homepage</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Core Skills (Modules 4-6)</h4>
+                            <ul>
+                                <li><a href="../notes/module-4-reflection.md">Module 4: Reading the Map</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">Project navigation, file types, documentation patterns</p>
+                                </li>
+                                <li><a href="../notes/module-5-reflection.md">Module 5: The Art of Instruction</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">WHAT-WHY-CONSTRAINTS, specificity, quote randomizer</p>
+                                </li>
+                                <li><a href="../notes/module-6-reflection.md">Module 6: When Things Go Wrong</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">Debugging, error reading, troubleshooting strategies</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Applied Workflows (Modules 7-8)</h4>
+                            <ul>
+                                <li><a href="../notes/module-7-reflection.md">Module 7: Real-World Projects</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">5-phase workflow, kickoff questions, BTC chart, automation</p>
+                                </li>
+                                <li><a href="../notes/module-8-reflection.md">Module 8: Version Control for Directors</a>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">Git basics, branches, commits, recovery commands</p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Capstone (Module 9)</h4>
+                            <ul>
+                                <li><strong>Module 9: Putting It All Together</strong>
+                                    <p class="mt-xs" style="color: var(--color-light-gray); font-size: var(--font-size-small);">This handbook! Consolidates all learning into a reference tool</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Projects -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Key Projects Built</h3>
+                </div>
+                <div class="card-body">
+                    <p>Real projects from your learning journey, showing progression from simple to complex.</p>
+
+                    <div class="grid grid-2 mt-md">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>hello.txt</h4>
+                                <p><span class="badge badge-gold">Module 1</span></p>
+                                <p class="mt-sm">First file created. Spanish text practicing director mindset. Simple but foundational.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> You don't need to understand code to create things</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Sample Website</h4>
+                                <p><span class="badge badge-gold">Module 2</span></p>
+                                <p class="mt-sm">Multi-page site (home, about, contact) with linked CSS. First complete website structure.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> Folder organization and file paths matter</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Personal Homepage</h4>
+                                <p><span class="badge badge-gold">Module 3</span></p>
+                                <p class="mt-sm">Black/gold/emerald themed personal page. First project from scratch with your vision.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> Iteration and refinement lead to better results</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Quote Randomizer</h4>
+                                <p><span class="badge badge-gold">Module 5</span></p>
+                                <p class="mt-sm">Interactive app with button click, random quotes from JSON. First data-driven project.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> Separating data from code makes updates easier</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>BTC Price Chart</h4>
+                                <p><span class="badge badge-gold">Module 7</span></p>
+                                <p class="mt-sm">Fetches real Bitcoin data from API, displays 7-day chart with time range controls.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> APIs let you work with live, real-world data</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Photo Renamer Script</h4>
+                                <p><span class="badge badge-gold">Module 7</span></p>
+                                <p class="mt-sm">Python automation to bulk rename files. First command-line tool.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> Automate repetitive tasks to save time</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-body">
+                                <h4>Ticker Branch Experiment</h4>
+                                <p><span class="badge badge-gold">Module 8</span></p>
+                                <p class="mt-sm">Used branches to safely experiment with features without affecting main code.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> Branches are safety nets for trying new ideas</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-highlight">
+                            <div class="card-body">
+                                <h4>Director's Handbook</h4>
+                                <p><span class="badge badge-emerald">Module 9 Capstone</span></p>
+                                <p class="mt-sm">This resource hub! Interactive prompt library, workflows, searchable content.</p>
+                                <p class="mt-sm"><strong>Key Lesson:</strong> All skills integrated into one comprehensive tool</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ready-to-Use Templates -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Ready-to-Use Templates</h3>
+                </div>
+                <div class="card-body">
+                    <p>Copy these templates for your next project. Customize as needed.</p>
+
+                    <div class="accordion mt-md">
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>README.md Template</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <div class="code-block" style="position: relative;">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code># [Project Name]
+
+## What This Is
+
+[One-sentence description of your project]
+
+## How to Use
+
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+
+## What's Inside
+
+- **[File/Feature 1]:** [Description]
+- **[File/Feature 2]:** [Description]
+- **[File/Feature 3]:** [Description]
+
+## Technologies
+
+- [HTML/CSS/JavaScript or Python, etc.]
+- [Any libraries or APIs used]
+
+## Credits
+
+Built by [Your Name] with Claude Sonnet 4.5
+[Date]</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>CLAUDE.md Template</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <div class="code-block" style="position: relative;">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code># Project: [Project Name]
+
+## What This Is
+
+[2-3 sentence description including purpose and target audience]
+
+## Technical Context
+
+- **Technologies:** [HTML/CSS/JS, Python, etc.]
+- **Key Files:**
+  - `[file1]` - [what it does]
+  - `[file2]` - [what it does]
+- **Folder Structure:** [website/web app/automation template from Section 3]
+
+## Preferences
+
+- **Visual Style:** [colors, theme, design approach]
+- **Communication:** [any specific preferences for how you want Claude to explain things]
+- **Constraints:** [what to avoid - libraries, complexity, etc.]
+
+## Current Status
+
+- **Completed:** [what's done]
+- **In Progress:** [what you're working on now]
+- **Next Steps:** [what's planned next]
+
+## Notes for Claude
+
+[Anything else that helps context - patterns, decisions, quirks of this project]
+
+---
+*Last Updated: [Date]*</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>PROJECT-MAP.md Template</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <div class="code-block" style="position: relative;">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code># Project Map: [Project Name]
+
+## Folder Structure
+
+```
+project-name/
+├── README.md              # Project overview
+├── CLAUDE.md              # Context for Claude
+├── index.html             # Main page
+├── [other-files.html]     # [Description]
+├── assets/
+│   ├── css/
+│   │   └── style.css      # Styling
+│   ├── js/
+│   │   └── script.js      # Interactivity
+│   └── images/            # Image assets
+└── docs/                  # Documentation
+```
+
+## Key Files Explained
+
+### [File 1]
+- **Purpose:** [What it does]
+- **Connected to:** [What it links to or depends on]
+
+### [File 2]
+- **Purpose:** [What it does]
+- **Connected to:** [What it links to or depends on]
+
+## How It All Connects
+
+[Explain the flow: e.g., "index.html loads style.css for appearance and script.js for button functionality"]</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Continue Learning</h4>
+                <div class="mt-md">
+                    <a href="#resources" class="btn btn-primary">See Resources & Practice →</a>
+                    <a href="#home" class="btn btn-secondary">Back to Home →</a>
+                </div>
             </div>
         </section>
 
@@ -1399,15 +2074,255 @@ adding a dark mode toggle."</code></pre>
                 <p>Where to go next and how to continue growing</p>
             </div>
 
-            <div class="placeholder">
-                <p><strong>Content will be added in Phase 5:</strong></p>
-                <ul>
-                    <li>Official Resources (Anthropic docs, MDN, learning journal)</li>
-                    <li>Recommended Practice (weekly, monthly)</li>
-                    <li>When Stuck (troubleshooting checklist)</li>
-                    <li>Your Progress Milestones (beginner, intermediate, advanced)</li>
-                    <li>Share Your Knowledge</li>
-                </ul>
+            <!-- Official Resources -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Official Resources</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>Claude & Anthropic</h4>
+                            <ul>
+                                <li><a href="https://claude.ai" target="_blank">Claude.ai</a> - Web interface for Claude</li>
+                                <li><a href="https://docs.anthropic.com" target="_blank">Anthropic Documentation</a> - API docs and guides</li>
+                                <li><a href="https://support.anthropic.com" target="_blank">Support & Help Center</a> - Troubleshooting and FAQs</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Web Development</h4>
+                            <ul>
+                                <li><a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a> - HTML, CSS, JavaScript reference</li>
+                                <li><a href="https://www.w3schools.com" target="_blank">W3Schools</a> - Tutorials and examples</li>
+                                <li><a href="https://caniuse.com" target="_blank">Can I Use</a> - Browser compatibility checker</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-md">
+                        <strong>Your Learning Journal:</strong> All module reflections and notes are in <code>../notes/</code>. The complete curriculum is in <a href="../notes/README.md">notes/README.md</a>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Recommendations -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Recommended Practice Schedule</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Weekly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Build one small feature</li>
+                                    <li>Experiment with a new technique</li>
+                                    <li>Review a past project</li>
+                                    <li>Practice git commits</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Add a search feature to an existing project"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Monthly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Start a new project from scratch</li>
+                                    <li>Revisit a past project and improve it</li>
+                                    <li>Learn a new project pattern</li>
+                                    <li>Share something you built</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Build a tool that solves a real problem you have"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Quarterly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Take on a challenging project</li>
+                                    <li>Review all your progress</li>
+                                    <li>Update this handbook with new learnings</li>
+                                    <li>Teach someone else</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Build a dashboard combining multiple data sources"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- When Stuck -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>When You're Stuck: The Debug Checklist</h3>
+                </div>
+                <div class="card-body">
+                    <p>Before asking for help, run through this checklist. Often you'll find the issue yourself.</p>
+
+                    <ul class="checklist mt-md">
+                        <li>
+                            <input type="checkbox" id="debug1">
+                            <label for="debug1"><strong>Did I save all files?</strong> (Check for unsaved indicators)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug2">
+                            <label for="debug2"><strong>Did I refresh the browser?</strong> (Hard refresh: Ctrl+Shift+R or Cmd+Shift+R)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug3">
+                            <label for="debug3"><strong>Is the console showing errors?</strong> (F12 to open, check Console tab)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug4">
+                            <label for="debug4"><strong>Are my file paths correct?</strong> (Check spelling, slashes, file location)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug5">
+                            <label for="debug5"><strong>Did I test in isolation?</strong> (Comment out other code to find the problem area)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug6">
+                            <label for="debug6"><strong>Can I describe the problem clearly?</strong> (Expected vs actual behavior)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug7">
+                            <label for="debug7"><strong>Have I checked recent changes?</strong> (What did I modify since it last worked?)</label>
+                        </li>
+                    </ul>
+
+                    <div class="alert alert-warning mt-md">
+                        <strong>Still stuck?</strong> Go to <a href="#troubleshooting">Section 6: Troubleshooting Guide</a> for detailed strategies.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Milestones -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Your Progress Milestones</h3>
+                </div>
+                <div class="card-body">
+                    <p>Celebrate your growth! Here's how to know you're progressing.</p>
+
+                    <div class="grid grid-3 mt-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-gold">Beginner</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Create simple HTML pages</li>
+                                    <li>Use WHAT-WHY-CONSTRAINTS framework</li>
+                                    <li>Navigate folder structures</li>
+                                    <li>Make basic git commits</li>
+                                    <li>Understand error messages with help</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Built your first complete project from scratch!</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-emerald">Intermediate</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Build interactive web applications</li>
+                                    <li>Work with APIs and data</li>
+                                    <li>Use branches for experiments</li>
+                                    <li>Debug issues independently</li>
+                                    <li>Refactor code for clarity</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Completed a multi-feature project that solves a real problem!</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-outline">Advanced</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Design project architecture before coding</li>
+                                    <li>Make strategic trade-off decisions</li>
+                                    <li>Teach others to direct</li>
+                                    <li>Build complex, multi-component systems</li>
+                                    <li>Know when to ask for help vs solve yourself</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Built this handbook - you're here!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Your Knowledge -->
+            <div class="card mt-lg card-highlight">
+                <div class="card-header">
+                    <h3>Share Your Knowledge</h3>
+                </div>
+                <div class="card-body">
+                    <p>The best way to solidify your learning is to teach others. Here's how you can share:</p>
+
+                    <div class="grid grid-2 mt-md">
+                        <div>
+                            <h4>Ways to Share:</h4>
+                            <ul>
+                                <li><strong>Write about it:</strong> Document your learning journey (like your module reflections)</li>
+                                <li><strong>Show your work:</strong> Share projects on GitHub or personal site</li>
+                                <li><strong>Teach someone:</strong> Help a friend or colleague learn to direct Claude</li>
+                                <li><strong>Contribute back:</strong> Share this handbook or improve it with your own examples</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Why Share?</h4>
+                            <ul>
+                                <li>Reinforces your own understanding</li>
+                                <li>Helps others on the same journey</li>
+                                <li>Creates a portfolio of your work</li>
+                                <li>Connects you with other learners</li>
+                                <li>Gives back to the community</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-md">
+                        <strong>Remember:</strong> You don't need to be an expert to share. Every project you build, every problem you solve, and every lesson you learn is valuable to someone else.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Encouragement -->
+            <div class="mt-xl text-center">
+                <h2 style="color: var(--color-gold);">You've Got This!</h2>
+                <p class="lead mt-md">You've completed the Claude Code for Non-Programmers curriculum and built this comprehensive handbook.</p>
+                <p class="lead">You're now equipped to direct Claude Code on any project you can imagine.</p>
+
+                <div class="mt-lg">
+                    <p><strong>Next Steps:</strong></p>
+                    <div class="mt-md">
+                        <a href="#home" class="btn btn-primary">Review the Handbook →</a>
+                        <a href="#workflows" class="btn btn-secondary">Start Your Next Project →</a>
+                    </div>
+                </div>
+
+                <p class="mt-xl" style="font-style: italic; color: var(--color-light-gray);">
+                    "The director who asks 'WHAT should we build?' is far more powerful than the programmer who asks 'HOW do I code this?'"
+                </p>
             </div>
         </section>
     </main>
