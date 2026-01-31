@@ -206,6 +206,7 @@ code {
     padding: var(--spacing-xs) var(--spacing-sm);
     border-radius: var(--border-radius-small);
     transition: all var(--transition-fast);
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
