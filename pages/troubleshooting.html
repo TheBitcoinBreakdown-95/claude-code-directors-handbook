@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting Guide - Claude Code Director's Handbook</title>
+    <meta name="description" content="Error reading, problem identification, and recovery strategies">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="troubleshooting">
+    <!-- Navigation will be inserted by shared-nav.js -->
+    <main class="content">
+        <!-- Section 6: Troubleshooting Guide -->
+        <section id="troubleshooting" class="section">
+            <div class="section-header">
+                <h2>Troubleshooting Guide</h2>
+                <p>Error reading, problem identification, and recovery strategies</p>
+            </div>
+
+            <!-- Problem Type Identification -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Step 1: Identify the Problem Type</h3>
+                </div>
+                <div class="card-body">
+                    <p>Before troubleshooting, identify what kind of problem you're facing.</p>
+
+                    <div class="grid grid-3 mt-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 1: Errors</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> Red text in console, error messages, crashes</p>
+                                <p><strong>What to do:</strong> Read the error message, copy it exactly, share with Claude</p>
+                                <p><strong>Example:</strong> "Uncaught ReferenceError: functionName is not defined"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 2: Wrong Results</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> No errors, but behavior is incorrect</p>
+                                <p><strong>What to do:</strong> Describe expected vs actual behavior clearly</p>
+                                <p><strong>Example:</strong> "Button clicks but nothing happens"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Type 3: Confusion</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>You see:</strong> Don't understand how something works or why</p>
+                                <p><strong>What to do:</strong> Ask Claude to explain in simple terms</p>
+                                <p><strong>Example:</strong> "I don't understand what this code does"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Reading Framework -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Reading Error Messages</h3>
+                </div>
+                <div class="card-body">
+                    <p>Error messages tell you exactly what's wrong. Learn to read them like clues.</p>
+
+                    <h4 class="mt-md">Anatomy of an Error Message</h4>
+                    <div class="code-block">
+                        <pre><code>Uncaught ReferenceError: submitForm is not defined
+    at HTMLButtonElement.&lt;anonymous&gt; (index.html:42)</code></pre>
+                    </div>
+
+                    <div class="grid grid-2 mt-md">
+                        <div>
+                            <h5>What Each Part Means:</h5>
+                            <ul>
+                                <li><strong>"Uncaught":</strong> The error wasn't handled</li>
+                                <li><strong>"ReferenceError":</strong> Type of error (can't find something)</li>
+                                <li><strong>"submitForm is not defined":</strong> The specific problem</li>
+                                <li><strong>"index.html:42":</strong> Where it happened (file and line)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5>What to Tell Claude:</h5>
+                            <div class="code-block">
+                                <pre><code>"I'm getting this error:
+[paste exact error]
+
+It appears in index.html
+at line 42.
+
+I expected [what should happen]
+but instead [what actually happens]"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Error Patterns -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Common Error Patterns</h3>
+                </div>
+                <div class="card-body">
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"X is not defined"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> JavaScript can't find a function or variable</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Typo in the name</li>
+                                        <li>Function defined in wrong place</li>
+                                        <li>Script loaded in wrong order</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "I'm getting '[name] is not defined' at line [X]. Here's the code where I'm calling it and where it's defined."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"Cannot read property of undefined/null"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> Trying to access something that doesn't exist</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Element not found in HTML</li>
+                                        <li>Wrong ID or class name</li>
+                                        <li>Script running before HTML loads</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting 'Cannot read property' error. I'm trying to access [element/data]. Here's my HTML and the JavaScript causing the error."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"Unexpected token" or "Syntax error"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> Code has invalid syntax (typo, missing bracket, etc.)</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Missing closing bracket, quote, or parenthesis</li>
+                                        <li>Extra or misplaced character</li>
+                                        <li>Wrong quote type</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting syntax error at line [X]. Here's the code around that line."</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>"404 Not Found"</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Meaning:</strong> File or resource can't be found</p>
+                                    <p><strong>Common causes:</strong></p>
+                                    <ul>
+                                        <li>Wrong file path</li>
+                                        <li>File doesn't exist</li>
+                                        <li>Typo in filename</li>
+                                    </ul>
+                                    <p><strong>Tell Claude:</strong> "Getting 404 error for [file name]. My folder structure is [describe structure]. The file is located at [path]."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Troubleshooting Strategies -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>When You're Stuck: Troubleshooting Strategies</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Strategy 1: Simplify</h4>
+                    <p>Break the problem into smaller pieces.</p>
+                    <ul>
+                        <li>Test one thing at a time</li>
+                        <li>Comment out code sections to isolate the issue</li>
+                        <li>Start with the smallest version that reproduces the problem</li>
+                    </ul>
+
+                    <h4 class="mt-lg">Strategy 2: Check the Basics</h4>
+                    <ul class="checklist">
+                        <li><input type="checkbox"><label>Did you save the file?</label></li>
+                        <li><input type="checkbox"><label>Did you refresh the browser?</label></li>
+                        <li><input type="checkbox"><label>Did you check the console for errors?</label></li>
+                        <li><input type="checkbox"><label>Are file paths correct?</label></li>
+                        <li><input type="checkbox"><label>Are there any typos?</label></li>
+                    </ul>
+
+                    <h4 class="mt-lg">Strategy 3: Show Claude Everything</h4>
+                    <p>When asking for help, provide complete context:</p>
+                    <div class="code-block">
+                        <pre><code>"Here's the problem: [describe issue]
+
+Error message: [paste exact error]
+
+Expected behavior: [what should happen]
+Actual behavior: [what's happening]
+
+Relevant code:
+- [file1.html]: [describe or paste relevant section]
+- [file2.js]: [describe or paste relevant section]
+
+What I've tried: [list what you've already attempted]"</code></pre>
+                    </div>
+
+                    <h4 class="mt-lg">Strategy 4: Work Backwards</h4>
+                    <p>If something stopped working:</p>
+                    <ol>
+                        <li>When did it last work?</li>
+                        <li>What changed since then?</li>
+                        <li>Can you undo those changes? (Use git to go back)</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Need More Help?</h4>
+                <div class="mt-md">
+                    <a href="communication.html" class="btn btn-primary">Review Communication Toolkit →</a>
+                    <a href="workflows.html" class="btn btn-secondary">See Bug Fixing Workflow →</a>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+    <script src="../assets/js/shared-nav.js"></script>
+</body>
+</html>

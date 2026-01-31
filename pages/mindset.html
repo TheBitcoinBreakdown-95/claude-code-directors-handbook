@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Director's Mindset - Claude Code Director's Handbook</title>
+    <meta name="description" content="Mental models and best practices for effective technical direction">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="mindset">
+    <!-- Navigation will be inserted by shared-nav.js -->
+
+    <!-- Main Content -->
+    <main class="content">
+        <!-- Section 2: The Director's Mindset -->
+        <section id="mindset" class="section">
+            <div class="section-header">
+                <h2>The Director's Mindset</h2>
+                <p>Mental models and best practices for effective technical direction</p>
+            </div>
+
+            <!-- Core Mental Model -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Core Mental Model: You're the Director, Not the Programmer</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Director vs Programmer</h4>
+                    <p><strong>Programmers</strong> write code, debug syntax, and implement solutions.</p>
+                    <p><strong>Directors</strong> define outcomes, evaluate quality, and guide implementation.</p>
+
+                    <h4 class="mt-lg">The WHAT, Not HOW Principle</h4>
+                    <p>Your job is to specify <strong>WHAT</strong> you want to achieve, not <strong>HOW</strong> to code it.</p>
+                    <ul>
+                        <li><strong>Good:</strong> "I want a button that saves the form data and shows a confirmation message"</li>
+                        <li><strong>Micromanaging:</strong> "Create a variable called saveButton, add an event listener..."</li>
+                    </ul>
+
+                    <h4 class="mt-lg">"Good Enough" Principle</h4>
+                    <p>You don't need to understand every line of code. You need to verify it works and meets your goals.</p>
+
+                    <h4 class="mt-lg">Claude's Role: The Crew</h4>
+                    <p>Claude is your technical crew. You set the vision, Claude figures out implementation. Trust Claude to make technical decisions within your constraints.</p>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Best Practices for Talking to Claude</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>✅ Start Sessions with Context</h4>
+                            <ul>
+                                <li>Show existing work</li>
+                                <li>Explain your goals</li>
+                                <li>Reference CLAUDE.md if it exists</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Be Specific About Outcomes</h4>
+                            <ul>
+                                <li>Define what success looks like</li>
+                                <li>Provide examples of what you want</li>
+                                <li>Specify what you DON'T want</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Ask Questions</h4>
+                            <ul>
+                                <li>If Claude's output isn't clear, ask for explanation</li>
+                                <li>Request options before committing to an approach</li>
+                                <li>Don't pretend to understand—clarity matters</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Iterate Through Revisions</h4>
+                            <ul>
+                                <li>Start with core functionality</li>
+                                <li>Refine through rounds of feedback</li>
+                                <li>Don't expect perfection in one shot</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Review Before Approving</h4>
+                            <ul>
+                                <li>Test the changes yourself</li>
+                                <li>Verify it matches your vision</li>
+                                <li>Quality control is YOUR job</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>✅ Think in Outcomes, Not Code</h4>
+                            <ul>
+                                <li>"I want users to see X"</li>
+                                <li>"This should happen when Y"</li>
+                                <li>Not: "Add this variable here..."</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Things to Remember -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Key Things to Remember as a Director</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-md">
+                        <strong>Permission Prompts:</strong> Read them carefully and understand the implications. They're your safety check—don't approve blindly.
+                    </div>
+
+                    <div class="alert alert-warning mb-md">
+                        <strong>Claude Can't See Your Screen:</strong> Describe what you see. Copy error messages exactly. Explain the visual result you're seeing.
+                    </div>
+
+                    <ul>
+                        <li><strong>Claude works best with clear constraints:</strong> What to include AND what to avoid</li>
+                        <li><strong>Quality control is YOUR job:</strong> Claude executes, you evaluate</li>
+                        <li><strong>When stuck, simplify:</strong> Break tasks into smaller pieces</li>
+                        <li><strong>Documentation helps future-you and future-Claude:</strong> CLAUDE.md, README, WORKFLOW.md</li>
+                        <li><strong>You're learning to direct, not to code:</strong> Success = achieving your goals, not writing code yourself</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Signs of Good Direction -->
+            <div class="grid grid-2 mt-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-emerald">✅ Signs You're Directing Well</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Giving outcomes, not step-by-step instructions</li>
+                            <li>Asking Claude to explain approaches before implementing</li>
+                            <li>Providing context at the start of sessions</li>
+                            <li>Comfortable with iteration</li>
+                            <li>Reviewing before approving</li>
+                            <li>Focusing on "What I want" not "How to code it"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="text-gold">⚠️ Signs You're Micromanaging</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul>
+                            <li>Specifying exact variable names, line numbers</li>
+                            <li>Writing pseudo-code for Claude to translate</li>
+                            <li>Afraid to let Claude make implementation decisions</li>
+                            <li>Re-explaining everything each session (not using CLAUDE.md)</li>
+                            <li>Trying to understand every line of code</li>
+                            <li>Giving instructions in programmer language</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready for Next Steps?</h4>
+                <div class="mt-md">
+                    <a href="foundations.html" class="btn btn-primary">Learn Project Foundations →</a>
+                    <a href="communication.html" class="btn btn-secondary">Master Communication Toolkit →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../assets/js/shared-nav.js"></script>
+</body>
+</html>

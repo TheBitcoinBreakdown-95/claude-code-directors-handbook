@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Type Patterns - Claude Code Director's Handbook</title>
+    <meta name="description" content="Recognition guides for websites, web apps, and automation scripts">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="project-types">
+    <!-- Navigation will be inserted by shared-nav.js -->
+    <main class="content">
+        <!-- Section 7: Project Type Patterns -->
+        <section id="project-types" class="section">
+            <div class="section-header">
+                <h2>Project Type Patterns</h2>
+                <p>Recognition guides for websites, web apps, and automation scripts</p>
+            </div>
+
+            <p>Different project types have different patterns. Recognize them to direct Claude more effectively.</p>
+
+            <!-- Simple Websites -->
+            <div class="card card-highlight mt-lg">
+                <div class="card-header">
+                    <h3>Simple Websites (HTML/CSS/JS)</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Primarily HTML files with linked CSS and JS</li>
+                        <li>No build process or compilation step</li>
+                        <li>Open .html files directly in browser</li>
+                        <li>Static content that doesn't change dynamically</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>my-website/
+├── index.html
+├── about.html
+├── style.css
+├── script.js
+└── assets/
+    └── images/</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>Personal Homepage:</strong> Single HTML file with black/gold/emerald styling</li>
+                        <li><strong>Sample Website (Module 2):</strong> Multi-page site with home, about, contact</li>
+                        <li><strong>Practice.html (Module 3):</strong> Permission practice file</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Keep it simple - no frameworks needed</li>
+                        <li>Test by opening HTML files in browser</li>
+                        <li>Changes are immediate (just refresh)</li>
+                        <li>Great for learning and personal projects</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Web Applications -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Web Applications</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Data-driven with JSON files or APIs</li>
+                        <li>Interactive features (search, filtering, state management)</li>
+                        <li>Organized into modules/components</li>
+                        <li>Multiple JavaScript files working together</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>my-app/
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── global.css
+│   │   └── components.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── search.js
+│   │   └── utils.js
+│   └── data/
+│       └── content.json
+└── README.md</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>This Handbook:</strong> Interactive prompt library, search, accordions, copy buttons</li>
+                        <li><strong>BTC Price Chart:</strong> Fetches data from API, renders interactive chart with time controls</li>
+                        <li><strong>Quote Randomizer:</strong> Loads quotes from JSON, displays random quote on button click</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Break features into separate JavaScript modules</li>
+                        <li>Use JSON files for data (easier to update than hardcoding)</li>
+                        <li>Test interactivity thoroughly (clicks, inputs, state changes)</li>
+                        <li>Plan the user flow before coding</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Automation Scripts -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Automation Scripts</h3>
+                </div>
+                <div class="card-body">
+                    <h4>How to Recognize:</h4>
+                    <ul>
+                        <li>Command-line tools (no visual interface)</li>
+                        <li>Process files, data, or perform tasks automatically</li>
+                        <li>Usually Python (.py) or Node.js (.js)</li>
+                        <li>Run in terminal, not browser</li>
+                    </ul>
+
+                    <h4 class="mt-md">Common Structure:</h4>
+                    <div class="code-block">
+                        <pre><code>automation-script/
+├── script.py           # Main script
+├── config.json         # Settings/options
+├── requirements.txt    # Dependencies
+└── README.md           # How to use</code></pre>
+                    </div>
+
+                    <h4 class="mt-md">Your Examples:</h4>
+                    <ul>
+                        <li><strong>Photo Renamer (Module 7):</strong> Bulk renames files based on patterns</li>
+                        <li><strong>File Organizer (Module 7):</strong> Sorts files into folders by type</li>
+                    </ul>
+
+                    <h4 class="mt-md">Director Tips:</h4>
+                    <ul>
+                        <li>Start with config.json for settings (don't hardcode values)</li>
+                        <li>Test with sample files first before running on real data</li>
+                        <li>Add error handling (what if file doesn't exist?)</li>
+                        <li>Document the command to run it in README</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Quick Reference: Choosing Project Type</h3>
+                </div>
+                <div class="card-body">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--color-gold);">
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">If you want to...</th>
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">Use...</th>
+                                <th style="text-align: left; padding: var(--spacing-sm); color: var(--color-gold);">Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--color-medium-gray);">
+                                <td style="padding: var(--spacing-sm);">Share information online</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Simple Website</strong></td>
+                                <td style="padding: var(--spacing-sm);">Portfolio, blog, documentation</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--color-medium-gray);">
+                                <td style="padding: var(--spacing-sm);">Build interactive tools</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Web Application</strong></td>
+                                <td style="padding: var(--spacing-sm);">Calculator, dashboard, game</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: var(--spacing-sm);">Automate repetitive tasks</td>
+                                <td style="padding: var(--spacing-sm);"><strong>Automation Script</strong></td>
+                                <td style="padding: var(--spacing-sm);">File renamer, data processor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready to Start a Project?</h4>
+                <div class="mt-md">
+                    <a href="workflows.html" class="btn btn-primary">Use Project Kickoff Workflow →</a>
+                    <a href="reference.html" class="btn btn-secondary">Browse Templates →</a>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+    <script src="../assets/js/shared-nav.js"></script>
+</body>
+</html>

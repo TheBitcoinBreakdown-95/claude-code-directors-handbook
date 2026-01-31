@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Foundations - Claude Code Director's Handbook</title>
+    <meta name="description" content="Folder structures, file navigation, and documentation standards for directing Claude Code projects">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="foundations">
+    <!-- Navigation will be inserted by shared-nav.js -->
+    <main class="content">
+        <!-- Section 3: Project Foundations -->
+        <section id="foundations" class="section">
+            <div class="section-header">
+                <h2>Project Foundations</h2>
+                <p>Folder structures, file navigation, and documentation standards</p>
+            </div>
+
+            <!-- Folder Structures -->
+            <h3>Folder Structures</h3>
+            <p>Understanding common project structures helps you navigate and direct Claude effectively.</p>
+
+            <div class="grid grid-2 mt-md">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Simple Website</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>my-website/
+├── index.html
+├── about.html
+├── contact.html
+├── style.css
+├── script.js
+└── assets/
+    ├── images/
+    ├── fonts/
+    └── icons/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Personal sites, landing pages, portfolios</p>
+                        <p><strong>Example:</strong> Your personal homepage</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Web Application</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>my-app/
+├── README.md
+├── CLAUDE.md
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── global.css
+│   │   └── components.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── utils.js
+│   └── data/
+│       └── content.json
+└── docs/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Interactive apps, dashboards, tools</p>
+                        <p><strong>Example:</strong> This Director's Handbook</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Automation Script</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>photo-renamer/
+├── README.md
+├── CLAUDE.md
+├── rename_photos.py
+├── config.json
+└── requirements.txt</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Task automation, data processing</p>
+                        <p><strong>Example:</strong> Your photo renamer script</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Multi-Page Project</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre><code>project/
+├── README.md
+├── CLAUDE.md
+├── CHANGELOG.md
+├── index.html
+├── pages/
+│   ├── page1.html
+│   └── page2.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+└── docs/</code></pre>
+                        </div>
+                        <p class="mt-sm"><strong>Use for:</strong> Complex sites, documentation hubs</p>
+                        <p><strong>Example:</strong> This handbook (multi-page version)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Navigation -->
+            <h3 class="mt-xl">File Navigation Basics</h3>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Common File Extensions</h4>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div>
+                            <p><strong>.html</strong> - Web pages</p>
+                            <p><strong>.css</strong> - Styling</p>
+                            <p><strong>.js</strong> - Interactivity</p>
+                        </div>
+                        <div>
+                            <p><strong>.json</strong> - Data files</p>
+                            <p><strong>.md</strong> - Documentation</p>
+                            <p><strong>.txt</strong> - Plain text</p>
+                        </div>
+                        <div>
+                            <p><strong>.py</strong> - Python scripts</p>
+                            <p><strong>.jpg/.png</strong> - Images</p>
+                            <p><strong>.pdf</strong> - Documents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Giving Location-Specific Instructions</h4>
+                </div>
+                <div class="card-body">
+                    <h5>✅ Good Examples:</h5>
+                    <ul>
+                        <li>"Update the navigation in index.html"</li>
+                        <li>"Add this style to assets/css/global.css"</li>
+                        <li>"Create a new file called contact.html in the pages folder"</li>
+                        <li>"The error is coming from script.js, line 42"</li>
+                    </ul>
+
+                    <h5 class="mt-md">⚠️ Vague Examples:</h5>
+                    <ul>
+                        <li>"Update the navigation" (which file?)</li>
+                        <li>"Add this style" (where?)</li>
+                        <li>"Create a new file" (what name? what location?)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Documentation Standards -->
+            <h3 class="mt-xl">Documentation Standards</h3>
+            <p>Every project should have documentation that helps Claude (and future you) understand context immediately.</p>
+
+            <div class="grid grid-2 mt-md">
+                <div class="card card-highlight">
+                    <div class="card-header">
+                        <h4>README.md - The Public Face</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Purpose:</strong> Explain the project to others (or future you)</p>
+
+                        <h5 class="mt-md">Essential Sections:</h5>
+                        <ul>
+                            <li><strong>Title:</strong> Project name</li>
+                            <li><strong>What This Is:</strong> One-sentence description</li>
+                            <li><strong>How to Use:</strong> Clear usage instructions</li>
+                            <li><strong>What's Inside:</strong> Key features or sections</li>
+                            <li><strong>Credits:</strong> Who built it, when</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-md">
+                            <strong>Example:</strong> See this handbook's README.md
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-highlight">
+                    <div class="card-header">
+                        <h4>CLAUDE.md - The Context File</h4>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Purpose:</strong> Help Claude understand your project instantly</p>
+
+                        <h5 class="mt-md">Essential Sections:</h5>
+                        <ul>
+                            <li><strong>What This Is:</strong> Project purpose and context</li>
+                            <li><strong>Technical Context:</strong> Technologies, folder structure, key files</li>
+                            <li><strong>Preferences:</strong> Your communication style, design choices</li>
+                            <li><strong>Current Status:</strong> What's done, what's next</li>
+                            <li><strong>Notes for Claude:</strong> Anything that helps context</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-md">
+                            <strong>Example:</strong> See this handbook's CLAUDE.md
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>CHANGELOG.md - The Version History</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Purpose:</strong> Track what changed and when</p>
+
+                    <div class="code-block mt-md">
+                        <pre><code># Changelog
+
+## [1.0.0] - 2026-01-29
+
+### Added
+- Initial release
+- Feature X, Y, Z
+- Documentation complete
+
+### Changed
+- Updated navigation style
+
+### Fixed
+- Bug in mobile view</code></pre>
+                    </div>
+
+                    <p class="mt-md"><strong>When to use:</strong> Projects with multiple versions or significant updates</p>
+                </div>
+            </div>
+
+            <!-- README Linking Strategy -->
+            <div class="card mt-md">
+                <div class="card-header">
+                    <h4>Documentation Linking Pattern</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>The Goal:</strong> Claude should be able to navigate your entire project through documentation</p>
+
+                    <div class="alert alert-info mt-md">
+                        <h5>Pattern:</h5>
+                        <ol>
+                            <li><strong>Root CLAUDE.md</strong> points to main folders and key files</li>
+                            <li><strong>Each major folder</strong> has its own README.md explaining contents</li>
+                            <li><strong>WORKFLOW.md</strong> documents standard procedures</li>
+                            <li><strong>Result:</strong> Claude reads CLAUDE.md → Finds relevant folder README → Understands context</li>
+                        </ol>
+                    </div>
+
+                    <div class="code-block mt-md">
+                        <pre><code>project/
+├── CLAUDE.md (points to everything)
+├── README.md (public overview)
+├── WORKFLOW.md (procedures)
+├── folder-a/
+│   └── README.md (explains folder-a)
+└── folder-b/
+    └── README.md (explains folder-b)</code></pre>
+                    </div>
+
+                    <p class="mt-md"><strong>Real Example:</strong> Your learning journal uses this pattern</p>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready to Communicate Effectively?</h4>
+                <div class="mt-md">
+                    <a href="communication.html" class="btn btn-primary">Learn Communication Toolkit →</a>
+                    <a href="workflows.html" class="btn btn-secondary">See Project Kickoff Workflow →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+    <script src="../assets/js/shared-nav.js"></script>
+</body>
+</html>

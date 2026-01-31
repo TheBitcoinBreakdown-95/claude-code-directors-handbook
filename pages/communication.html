@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Toolkit - Claude Code Director's Handbook</title>
+    <meta name="description" content="WHAT-WHY-CONSTRAINTS framework, specificity techniques, and prompt library for directing Claude Code">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="communication">
+    <!-- Navigation will be inserted by shared-nav.js -->
+    <main class="content">
+        <!-- Section 4: Communication Toolkit -->
+        <section id="communication" class="section">
+            <div class="section-header">
+                <h2>Communication Toolkit</h2>
+                <p>WHAT-WHY-CONSTRAINTS framework, specificity techniques, and prompt library</p>
+            </div>
+
+            <!-- Starting Sessions -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Starting Sessions: Set Context Early</h3>
+                </div>
+                <div class="card-body">
+                    <p>The first message in any session sets the foundation. Claude starts fresh each time, so give context immediately.</p>
+
+                    <h4 class="mt-md">✅ Effective Session Starters</h4>
+                    <ul>
+                        <li><strong>"This is a [project type] that [does X]."</strong> Sets project type and purpose</li>
+                        <li><strong>"Check out CLAUDE.md for full context."</strong> Points to documentation</li>
+                        <li><strong>"We're working on [feature/bug/refactor]."</strong> Defines current focus</li>
+                        <li><strong>"Here's what's not working..."</strong> Shows the problem upfront</li>
+                    </ul>
+
+                    <h4 class="mt-md">Example Session Starter</h4>
+                    <div class="code-block mt-sm">
+                        <pre><code>"This is a personal homepage project (HTML/CSS/JS).
+I want to add a dark mode toggle button in the header.
+The button should switch between black and white backgrounds,
+and remember the user's preference.
+I DON'T want any third-party libraries."</code></pre>
+                    </div>
+
+                    <div class="alert alert-info mt-md">
+                        <strong>Permission Prompts:</strong> Read carefully before approving. They show exactly what Claude will do and give you a chance to adjust.
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHAT-WHY-CONSTRAINTS Framework -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>The WHAT-WHY-CONSTRAINTS Framework</h3>
+                </div>
+                <div class="card-body">
+                    <p>The most powerful structure for giving instructions. Three parts: WHAT you want, WHY you want it, and what CONSTRAINTS to respect.</p>
+
+                    <div class="grid grid-3 mt-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>WHAT</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>The desired outcome</strong></p>
+                                <ul>
+                                    <li>Specific result you want</li>
+                                    <li>User-facing behavior</li>
+                                    <li>Visual appearance</li>
+                                </ul>
+                                <div class="code-block mt-sm">
+                                    <pre><code>"Add a contact form
+with name, email,
+and message fields"</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>WHY</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>The purpose or goal</strong></p>
+                                <ul>
+                                    <li>What problem it solves</li>
+                                    <li>How users will use it</li>
+                                    <li>Business/project goal</li>
+                                </ul>
+                                <div class="code-block mt-sm">
+                                    <pre><code>"So visitors can
+reach me without
+exposing my email
+address publicly"</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>CONSTRAINTS</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Boundaries and limits</strong></p>
+                                <ul>
+                                    <li>What to avoid</li>
+                                    <li>Technical limitations</li>
+                                    <li>Style requirements</li>
+                                </ul>
+                                <div class="code-block mt-sm">
+                                    <pre><code>"Keep it simple—
+no backend needed.
+Match the black/gold
+color scheme"</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-lg">Complete Example</h4>
+                    <div class="code-block">
+                        <pre><code><strong>WHAT:</strong> "Add a Bitcoin price chart that shows the last 7 days of data"
+
+<strong>WHY:</strong> "I want to learn about price trends and practice reading charts"
+
+<strong>CONSTRAINTS:</strong> "Use a free API (no API key required), keep it simple
+(just line chart, no fancy features), match my black/gold color scheme"</code></pre>
+                    </div>
+
+                    <div class="alert alert-success mt-md">
+                        <strong>Real Project:</strong> Your BTC price chart project used this exact framework
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specificity Techniques -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>4 Specificity Techniques</h3>
+                </div>
+                <div class="card-body">
+                    <p>Transform vague requests into clear, actionable instructions.</p>
+
+                    <div class="grid grid-2 mt-md">
+                        <div class="card card-highlight">
+                            <div class="card-header">
+                                <h4>1. Examples Over Descriptions</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Vague:</strong> "Make the button look nice"</p>
+                                <p><strong>Specific:</strong> "Make the button gold with black text, rounded corners like the navigation buttons"</p>
+                                <p class="mt-sm"><strong>Why it works:</strong> Concrete reference point instead of subjective judgment</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-highlight">
+                            <div class="card-header">
+                                <h4>2. Show, Don't Just Tell</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Vague:</strong> "Format the data better"</p>
+                                <p><strong>Specific:</strong> "Format each entry like this: 'Name: John | Age: 25 | City: NYC'"</p>
+                                <p class="mt-sm"><strong>Why it works:</strong> Visual example removes ambiguity</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-highlight">
+                            <div class="card-header">
+                                <h4>3. Define Success Criteria</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Vague:</strong> "Make the form work"</p>
+                                <p><strong>Specific:</strong> "When I submit, I should see a green confirmation message and the form should clear"</p>
+                                <p class="mt-sm"><strong>Why it works:</strong> Clear test for completion</p>
+                            </div>
+                        </div>
+
+                        <div class="card card-highlight">
+                            <div class="card-header">
+                                <h4>4. Specify What to Avoid</h4>
+                            </div>
+                            <div class="card-body">
+                                <p><strong>Vague:</strong> "Add a photo gallery"</p>
+                                <p><strong>Specific:</strong> "Add a photo gallery—no slideshow auto-play, no lightbox popups, just a simple grid"</p>
+                                <p class="mt-sm"><strong>Why it works:</strong> Prevents unwanted features</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before/After Examples -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Before & After: Real Examples</h3>
+                </div>
+                <div class="card-body">
+                    <h4>Example 1: Homepage Project</h4>
+                    <div class="grid grid-2 mt-sm">
+                        <div>
+                            <p><strong class="text-gold">❌ Vague Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"Make me a homepage"</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                            <p><strong class="text-emerald">✅ Specific Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"Create a personal homepage
+with my name, a short bio,
+links to 3 projects, and
+a contact section. Use
+black background with gold
+and emerald accents."</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-lg">Example 2: Bug Fix</h4>
+                    <div class="grid grid-2 mt-sm">
+                        <div>
+                            <p><strong class="text-gold">❌ Vague Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"The button doesn't work"</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                            <p><strong class="text-emerald">✅ Specific Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"When I click the Submit
+button, nothing happens.
+The console shows:
+'Uncaught ReferenceError:
+submitForm is not defined
+at line 42'"</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-lg">Example 3: Feature Addition</h4>
+                    <div class="grid grid-2 mt-sm">
+                        <div>
+                            <p><strong class="text-gold">❌ Vague Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"Add a search feature"</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                            <p><strong class="text-emerald">✅ Specific Request:</strong></p>
+                            <div class="code-block">
+                                <pre><code>"Add a search bar at the
+top that filters the project
+list as I type. It should
+search project titles and
+descriptions. No need for
+advanced features like
+fuzzy matching."</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Prompt Library -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Prompt Library</h3>
+                </div>
+                <div class="card-body">
+                    <p>Proven prompts from real projects, organized by scenario. Click any prompt to expand, then copy to use.</p>
+
+                    <!-- Search Bar -->
+                    <div class="search-container mt-md">
+                        <input
+                            type="text"
+                            id="prompt-search"
+                            class="search-input"
+                            placeholder="Search prompts by keyword..."
+                        >
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="mt-md">
+                        <div id="category-filters" class="category-filters">
+                            <button class="btn btn-outline active" data-category="all">All</button>
+                        </div>
+                    </div>
+
+                    <!-- Prompt Categories (loaded dynamically) -->
+                    <div id="prompt-library-content" class="mt-lg">
+                        <p class="text-center">Loading prompts...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Next Steps -->
+            <div class="mt-xl text-center">
+                <h4>Ready to Apply Workflows?</h4>
+                <div class="mt-md">
+                    <a href="workflows.html" class="btn btn-primary">See Systematic Workflows →</a>
+                    <a href="troubleshooting.html" class="btn btn-secondary">Learn Troubleshooting →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+    <script src="../assets/js/shared-nav.js"></script>
+    <script src="../assets/js/prompt-library.js"></script>
+</body>
+</html>

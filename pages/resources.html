@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources & Ongoing Learning - Claude Code Director's Handbook</title>
+    <meta name="description" content="Where to go next and how to continue growing">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+</head>
+<body data-page="resources">
+    <!-- Navigation will be inserted by shared-nav.js -->
+    <main class="content">
+        <!-- Section 9: Resources & Ongoing Learning -->
+        <section id="resources" class="section">
+            <div class="section-header">
+                <h2>Resources & Ongoing Learning</h2>
+                <p>Where to go next and how to continue growing</p>
+            </div>
+
+            <!-- Official Resources -->
+            <div class="card card-highlight">
+                <div class="card-header">
+                    <h3>Official Resources</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>Claude & Anthropic</h4>
+                            <ul>
+                                <li><a href="https://claude.ai" target="_blank">Claude.ai</a> - Web interface for Claude</li>
+                                <li><a href="https://docs.anthropic.com" target="_blank">Anthropic Documentation</a> - API docs and guides</li>
+                                <li><a href="https://support.anthropic.com" target="_blank">Support & Help Center</a> - Troubleshooting and FAQs</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Web Development</h4>
+                            <ul>
+                                <li><a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a> - HTML, CSS, JavaScript reference</li>
+                                <li><a href="https://www.w3schools.com" target="_blank">W3Schools</a> - Tutorials and examples</li>
+                                <li><a href="https://caniuse.com" target="_blank">Can I Use</a> - Browser compatibility checker</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-md">
+                        <strong>Your Learning Journal:</strong> All module reflections and notes are in <code>../notes/</code>. The complete curriculum is in <a href="../notes/README.md">notes/README.md</a>.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Recommendations -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Recommended Practice Schedule</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-3">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Weekly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Build one small feature</li>
+                                    <li>Experiment with a new technique</li>
+                                    <li>Review a past project</li>
+                                    <li>Practice git commits</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Add a search feature to an existing project"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Monthly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Start a new project from scratch</li>
+                                    <li>Revisit a past project and improve it</li>
+                                    <li>Learn a new project pattern</li>
+                                    <li>Share something you built</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Build a tool that solves a real problem you have"</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Quarterly</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul>
+                                    <li>Take on a challenging project</li>
+                                    <li>Review all your progress</li>
+                                    <li>Update this handbook with new learnings</li>
+                                    <li>Teach someone else</li>
+                                </ul>
+                                <p class="mt-md"><strong>Example:</strong> "Build a dashboard combining multiple data sources"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- When Stuck -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>When You're Stuck: The Debug Checklist</h3>
+                </div>
+                <div class="card-body">
+                    <p>Before asking for help, run through this checklist. Often you'll find the issue yourself.</p>
+
+                    <ul class="checklist mt-md">
+                        <li>
+                            <input type="checkbox" id="debug1">
+                            <label for="debug1"><strong>Did I save all files?</strong> (Check for unsaved indicators)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug2">
+                            <label for="debug2"><strong>Did I refresh the browser?</strong> (Hard refresh: Ctrl+Shift+R or Cmd+Shift+R)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug3">
+                            <label for="debug3"><strong>Is the console showing errors?</strong> (F12 to open, check Console tab)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug4">
+                            <label for="debug4"><strong>Are my file paths correct?</strong> (Check spelling, slashes, file location)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug5">
+                            <label for="debug5"><strong>Did I test in isolation?</strong> (Comment out other code to find the problem area)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug6">
+                            <label for="debug6"><strong>Can I describe the problem clearly?</strong> (Expected vs actual behavior)</label>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="debug7">
+                            <label for="debug7"><strong>Have I checked recent changes?</strong> (What did I modify since it last worked?)</label>
+                        </li>
+                    </ul>
+
+                    <div class="alert alert-warning mt-md">
+                        <strong>Still stuck?</strong> Go to <a href="troubleshooting.html">Section 6: Troubleshooting Guide</a> for detailed strategies.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Milestones -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Your Progress Milestones</h3>
+                </div>
+                <div class="card-body">
+                    <p>Celebrate your growth! Here's how to know you're progressing.</p>
+
+                    <div class="grid grid-3 mt-md">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-gold">Beginner</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Create simple HTML pages</li>
+                                    <li>Use WHAT-WHY-CONSTRAINTS framework</li>
+                                    <li>Navigate folder structures</li>
+                                    <li>Make basic git commits</li>
+                                    <li>Understand error messages with help</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Built your first complete project from scratch!</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-emerald">Intermediate</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Build interactive web applications</li>
+                                    <li>Work with APIs and data</li>
+                                    <li>Use branches for experiments</li>
+                                    <li>Debug issues independently</li>
+                                    <li>Refactor code for clarity</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Completed a multi-feature project that solves a real problem!</p>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4><span class="badge badge-outline">Advanced</span></h4>
+                            </div>
+                            <div class="card-body">
+                                <h5>You can:</h5>
+                                <ul>
+                                    <li>Design project architecture before coding</li>
+                                    <li>Make strategic trade-off decisions</li>
+                                    <li>Teach others to direct</li>
+                                    <li>Build complex, multi-component systems</li>
+                                    <li>Know when to ask for help vs solve yourself</li>
+                                </ul>
+                                <p class="mt-md"><strong>Achievement:</strong> Built this handbook - you're here!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Share Your Knowledge -->
+            <div class="card mt-lg card-highlight">
+                <div class="card-header">
+                    <h3>Share Your Knowledge</h3>
+                </div>
+                <div class="card-body">
+                    <p>The best way to solidify your learning is to teach others. Here's how you can share:</p>
+
+                    <div class="grid grid-2 mt-md">
+                        <div>
+                            <h4>Ways to Share:</h4>
+                            <ul>
+                                <li><strong>Write about it:</strong> Document your learning journey (like your module reflections)</li>
+                                <li><strong>Show your work:</strong> Share projects on GitHub or personal site</li>
+                                <li><strong>Teach someone:</strong> Help a friend or colleague learn to direct Claude</li>
+                                <li><strong>Contribute back:</strong> Share this handbook or improve it with your own examples</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Why Share?</h4>
+                            <ul>
+                                <li>Reinforces your own understanding</li>
+                                <li>Helps others on the same journey</li>
+                                <li>Creates a portfolio of your work</li>
+                                <li>Connects you with other learners</li>
+                                <li>Gives back to the community</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-md">
+                        <strong>Remember:</strong> You don't need to be an expert to share. Every project you build, every problem you solve, and every lesson you learn is valuable to someone else.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Encouragement -->
+            <div class="mt-xl text-center">
+                <h2 style="color: var(--color-gold);">You've Got This!</h2>
+                <p class="lead mt-md">You've completed the Claude Code for Non-Programmers curriculum and built this comprehensive handbook.</p>
+                <p class="lead">You're now equipped to direct Claude Code on any project you can imagine.</p>
+
+                <div class="mt-lg">
+                    <p><strong>Next Steps:</strong></p>
+                    <div class="mt-md">
+                        <a href="../index.html" class="btn btn-primary">Review the Handbook →</a>
+                        <a href="workflows.html" class="btn btn-secondary">Start Your Next Project →</a>
+                    </div>
+                </div>
+
+                <p class="mt-xl" style="font-style: italic; color: var(--color-light-gray);">
+                    "The director who asks 'WHAT should we build?' is far more powerful than the programmer who asks 'HOW do I code this?'"
+                </p>
+            </div>
+        </section>
+
+    </main>
+    <footer class="main-footer">
+        <p>&copy; 2026 Claude Code Director's Handbook</p>
+        <p>Built as the capstone project for the <a href="https://anthropic.com">Claude Code for Non-Programmers</a> curriculum</p>
+    </footer>
+    <script src="../assets/js/shared-nav.js"></script>
+</body>
+</html>
