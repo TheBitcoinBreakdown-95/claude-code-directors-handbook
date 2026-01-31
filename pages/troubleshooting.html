@@ -241,12 +241,84 @@ What I've tried: [list what you've already attempted]"</code></pre>
                 </div>
             </div>
 
+            <!-- Bug Fixing Workflow -->
+            <hr class="mt-xl">
+
+            <div class="card mt-lg card-highlight">
+                <div class="card-header">
+                    <h3>Bug Fixing Workflow: 5 Steps</h3>
+                </div>
+                <div class="card-body">
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>Step 1: Reproduce</h4>
+                            <p>Confirm the bug exists</p>
+                            <ul>
+                                <li>What action triggers it?</li>
+                                <li>What's the expected behavior?</li>
+                                <li>What actually happens?</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Step 2: Locate</h4>
+                            <p>Find where the problem is</p>
+                            <ul>
+                                <li>Check browser console for errors</li>
+                                <li>Note the error message and file</li>
+                                <li>Tell Claude what you found</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Step 3: Understand</h4>
+                            <p>Figure out the root cause</p>
+                            <ul>
+                                <li>Ask Claude to explain the error</li>
+                                <li>Understand what went wrong</li>
+                                <li>Identify the fix approach</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>Step 4: Fix</h4>
+                            <p>Apply the solution</p>
+                            <ul>
+                                <li>Let Claude implement the fix</li>
+                                <li>Test immediately</li>
+                                <li>Verify the bug is gone</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card card-highlight mt-md">
+                        <div class="card-body">
+                            <h4>Step 5: Prevent</h4>
+                            <p>Stop it from happening again</p>
+                            <ul>
+                                <li>Understand what caused it</li>
+                                <li>Document the fix in CLAUDE.md if it's a pattern</li>
+                                <li>Commit with clear message: "Fix: [what was broken]"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="code-block mt-md">
+                        <pre><code><strong>Bug Report Template:</strong>
+"I'm seeing this error: [paste exact error message]
+It happens when I [describe action].
+I expected [expected behavior] but instead [actual behavior].
+The console shows: [paste console output]"</code></pre>
+                    </div>
+                </div>
+            </div>
+
             <!-- Contextual Next Steps -->
             <div class="mt-xl text-center">
                 <h4>Need More Help?</h4>
                 <div class="mt-md">
                     <a href="communication.html" class="btn btn-primary">Review Communication Toolkit →</a>
-                    <a href="workflows.html" class="btn btn-secondary">See Bug Fixing Workflow →</a>
+                    <a href="workflows.html" class="btn btn-secondary">See Feature Addition Workflow →</a>
                 </div>
             </div>
         </section>
