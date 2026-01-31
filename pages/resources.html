@@ -106,6 +106,76 @@
                 </div>
             </div>
 
+            <!-- Essential Prompts -->
+            <div class="card mt-xl">
+                <div class="card-header">
+                    <h3>Essential Prompts - Ready to Use</h3>
+                </div>
+                <div class="card-body">
+                    <p>7 most common scenarios with ready-to-copy prompts. Each uses the WHAT-WHY-CONSTRAINTS framework for best results.</p>
+
+                    <!-- Search Bar -->
+                    <div class="search-container mt-md">
+                        <input type="text" id="prompt-search" class="search-input" placeholder="Search prompts by keyword...">
+                    </div>
+
+                    <!-- Category Filters -->
+                    <div id="category-filters" class="category-filters mt-md">
+                        <button class="btn btn-outline active" data-category="all">All</button>
+                    </div>
+
+                    <!-- Prompt Library Content (will be populated by JavaScript) -->
+                    <div id="prompt-library-content" class="mt-lg">
+                        <p class="text-center">Loading prompts...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prompt Builder -->
+            <div class="card mt-lg">
+                <div class="card-header">
+                    <h3>Prompt Builder - Custom Situations</h3>
+                </div>
+                <div class="card-body">
+                    <p>For scenarios not covered by the essential prompts above, use this meta-prompt to generate a custom prompt tailored to your specific situation.</p>
+
+                    <div class="alert alert-info mt-md">
+                        <strong>How to use:</strong> Copy the prompt below and paste it into a new Claude Code session. Answer the questions, and Claude will generate a custom prompt using the WHAT-WHY-CONSTRAINTS framework.
+                    </div>
+
+                    <div class="code-block mt-md" style="position: relative;">
+                        <button class="copy-btn">Copy</button>
+                        <pre><code>I need help creating an effective prompt for Claude Code.
+
+Please ask me these questions:
+1. What am I trying to accomplish? (Be specific about the outcome)
+2. Why does this matter? (What problem does it solve or what value does it add?)
+3. What constraints or requirements do I have? (Technical limits, style requirements, things to avoid)
+4. What context should Claude know? (Project type, existing setup, preferences)
+
+After I answer, create a well-structured prompt using the WHAT-WHY-CONSTRAINTS framework that I can use with Claude Code. The prompt should:
+- Clearly state WHAT I want to achieve
+- Explain WHY it matters or what problem it solves
+- List any CONSTRAINTS or things to avoid
+- Include any relevant context you gathered
+
+Make the final prompt ready to copy and use.</code></pre>
+                    </div>
+
+                    <div class="card card-highlight mt-md">
+                        <div class="card-body">
+                            <h4>Why Use the Prompt Builder?</h4>
+                            <ul>
+                                <li><strong>Customized to your situation:</strong> Gets exactly the details that matter for YOUR project</li>
+                                <li><strong>Teaches you the framework:</strong> Learn WHAT-WHY-CONSTRAINTS by seeing it in action</li>
+                                <li><strong>Better results:</strong> Custom prompts tailored to your specific needs get better responses</li>
+                                <li><strong>Reusable:</strong> Once generated, save your custom prompt for future similar situations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- When Stuck -->
             <div class="card mt-lg">
                 <div class="card-header">
@@ -279,5 +349,6 @@
     <script src="../assets/js/shared-nav.js"></script>
     <script src="../assets/js/breadcrumbs.js"></script>
     <script src="../assets/js/interactive.js"></script>
+    <script src="../assets/js/prompt-library.js"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Load prompts from JSON
 async function loadPrompts() {
     try {
-        const response = await fetch('assets/data/prompts.json');
+        const response = await fetch('../assets/data/prompts-essential.json');
         promptsData = await response.json();
         renderCategoryFilters();
         renderPrompts();

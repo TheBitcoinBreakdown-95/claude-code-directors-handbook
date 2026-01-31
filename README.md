@@ -18,7 +18,7 @@ Mental models and best practices for effective technical direction
 Folder structures, file navigation, and documentation standards
 
 ### Section 4: Communication Toolkit
-WHAT-WHY-CONSTRAINTS framework, specificity techniques, and prompt library
+WHAT-WHY-CONSTRAINTS framework and specificity techniques
 
 ### Section 5: Systematic Workflows
 7 complete workflows: project kickoff, setup, feature addition, refactoring, version control, committing, and documentation linking
@@ -33,7 +33,7 @@ Recognition guides for websites, web apps, and automation scripts
 Links to module reflections, project examples, and reusable templates
 
 ### Section 9: Resources & Ongoing Learning
-Official resources, practice recommendations, and growth milestones
+Ready-to-use prompts, prompt builder, practice recommendations, and growth milestones
 
 ## How to Use
 
@@ -47,7 +47,7 @@ Official resources, practice recommendations, and growth milestones
 ## How to Update
 
 ### Adding New Prompts
-Edit `assets/data/prompts.json` and add your new prompt to the appropriate category.
+Edit `assets/data/prompts-essential.json` and add your new prompt to the appropriate category.
 
 ### Adding New Workflows
 Edit `assets/data/workflows.json` and follow the existing structure.
