@@ -7,6 +7,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     initializeChecklists();
     initializeBackToTop();
+    initializeAccordions();
 });
 
 // CHECKLIST FUNCTIONALITY WITH LOCALSTORAGE
@@ -113,5 +114,28 @@ function initializeBackToTop() {
                 behavior: 'smooth'
             });
         }
+    });
+}
+
+// ACCORDION FUNCTIONALITY
+function initializeAccordions() {
+    const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+    accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const accordionItem = header.closest('.accordion-item');
+            const accordionContent = header.nextElementSibling;
+            const isActive = accordionItem.classList.contains('active');
+
+            // Toggle active state
+            accordionItem.classList.toggle('active');
+
+            // Animate content height
+            if (isActive) {
+                accordionContent.style.maxHeight = null;
+            } else {
+                accordionContent.style.maxHeight = accordionContent.scrollHeight + 'px';
+            }
+        });
     });
 }
