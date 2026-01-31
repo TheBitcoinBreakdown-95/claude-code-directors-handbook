@@ -307,6 +307,123 @@ project-name/
                                 </div>
                             </div>
                         </div>
+
+                        <div class="accordion-item">
+                            <div class="accordion-header">
+                                <h4>WORKFLOW.md Template</h4>
+                                <span class="accordion-icon">▼</span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p class="mb-md"><strong>Note:</strong> WORKFLOW.md is highly project-dependent. It documents <em>recurring procedures specific to THIS project</em>, not general preferences (those go in CLAUDE.md).</p>
+
+                                    <div class="alert alert-info mb-md">
+                                        <strong>WORKFLOW.md vs CLAUDE.md:</strong><br>
+                                        • <strong>CLAUDE.md</strong> = WHAT the project is, your preferences, constraints<br>
+                                        • <strong>WORKFLOW.md</strong> = HOW to do recurring tasks in this specific project
+                                    </div>
+
+                                    <div class="code-block" style="position: relative;">
+                                        <button class="copy-btn">Copy</button>
+                                        <pre><code># Standard Workflows for [Project Name]
+
+This file documents recurring procedures Claude Code should follow when working in this project.
+
+## When Adding New Features
+
+**Standard Process:**
+1. [Step 1 - e.g., "Create feature branch with naming: feature-[name]"]
+2. [Step 2 - e.g., "Implement changes in [specific files]"]
+3. [Step 3 - e.g., "Update [specific documentation]"]
+4. [Step 4 - e.g., "Test [specific functionality]"]
+5. [Step 5 - e.g., "Commit with format: 'Add: [feature description]'"]
+
+**Project-Specific Rules:**
+- [Any specific patterns this project follows]
+- [Files that must always be updated together]
+- [Testing requirements before committing]
+
+## When Updating Documentation
+
+**Automatic Updates:**
+- [When X changes, update Y]
+- [Document Z should always reflect current state of...]
+
+**Documentation Hierarchy:**
+- [Which docs to update in which order]
+- [Which README files exist and their purposes]
+
+## Commit Message Standards
+
+**Format for This Project:**
+```
+[Type]: [Brief description]
+
+[Optional: Additional context]
+
+Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>
+```
+
+**Types We Use:**
+- `Add:` - New features or files
+- `Update:` - Changes to existing features
+- `Fix:` - Bug fixes
+- `Refactor:` - Code restructuring
+- `Docs:` - Documentation only
+
+**When to Commit:**
+- [After completing X]
+- [Before starting Y]
+- [Whenever Z changes]
+
+## Branch Usage
+
+**When to Create Branches:**
+- [Feature complexity threshold]
+- [Experimental changes]
+- [Major refactoring]
+
+**Branch Naming Convention:**
+- Features: `feature-[name]`
+- Fixes: `fix-[issue]`
+- Experiments: `experiment-[description]`
+
+**Merge Strategy:**
+- [How to merge back to main]
+- [When to delete branches]
+
+## Project-Specific Procedures
+
+### [Procedure 1 Name]
+**When:** [What triggers this]
+**Steps:**
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+
+### [Procedure 2 Name]
+**When:** [What triggers this]
+**Steps:**
+1. [Step 1]
+2. [Step 2]
+
+## User Preferences for This Project
+
+- [Communication style preferences]
+- [Level of detail expected]
+- [Things to always do / never do]
+- [Review requirements before major changes]
+
+---
+
+**Note:** This workflow is specific to this project. Update it as patterns emerge or requirements change.
+
+*Created: [Date]*
+*Last Updated: [Date]*</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
