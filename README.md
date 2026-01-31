@@ -21,10 +21,10 @@ Folder structures, file navigation, and documentation standards
 WHAT-WHY-CONSTRAINTS framework, specificity techniques, and prompt library
 
 ### Section 5: Systematic Workflows
-Complete workflows for projects, features, bugs, refactoring, version control, and documentation
+7 complete workflows: project kickoff, setup, feature addition, refactoring, version control, committing, and documentation linking
 
 ### Section 6: Troubleshooting Guide
-Error reading, problem identification, and recovery strategies
+Error reading, problem types, debug strategies, and the complete Bug Fixing workflow (5 steps)
 
 ### Section 7: Project Type Patterns
 Recognition guides for websites, web apps, and automation scripts
@@ -66,8 +66,8 @@ Edit `assets/data/workflows.json` and follow the existing structure.
 - ✅ Interactive checklists with localStorage persistence
 - ✅ Breadcrumb navigation
 - ✅ Contextual "next steps" buttons
-- ✅ Real examples from actual learning projects
-- ✅ Visual decision trees for key workflows
+- ✅ Back-to-top button with smooth scrolling
+- ✅ Accordion templates (expandable/collapsible)
 - ✅ Mobile responsive design
 - ✅ Professional black/gold/emerald color scheme
 
@@ -91,4 +91,4 @@ This handbook consolidates learnings from 8 modules covering:
 
 ---
 
-*Last Updated: January 29, 2026*
+*Last Updated: January 30, 2026*
